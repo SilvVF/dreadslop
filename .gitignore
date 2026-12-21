@@ -9,12 +9,3 @@ data_*/
 mono_crash.*.json
 
 export_credentials.cfg
-
-# Editor / OS junk
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-*.tmp
-*.blend1
-*.blend2

@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://bbbegc13hopyg"]
+
+[ext_resource type="Script" uid="uid://c7xlav1ve2jmi" path="res://limbo.gd" id="1_ficgy"]
+[ext_resource type="PackedScene" uid="uid://f6kx848g5bco" path="res://FPSController/FPSController.tscn" id="1_sow03"]
+[ext_resource type="Shader" uid="uid://c3dnxdjyeq2o8" path="res://limbo.gdshader" id="2_xo3er"]
+[ext_resource type="Script" uid="uid://cmvoiep1aovxe" path="res://orb.gd" id="3_qdy4s"]
+[ext_resource type="Shader" uid="uid://yfkj3l0epu5y" path="res://limbo_bloom.gdshader" id="4_uox7h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xo3er"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wninu"]
+size = Vector2(100, 100)
+subdivide_width = 300
+subdivide_depth = 300
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_15d20"]
+render_priority = 0
+shader = ExtResource("2_xo3er")
+shader_parameter/radius = 20.0
+shader_parameter/fan_angle_deg = 170.0
+shader_parameter/lobe_count = 7
+shader_parameter/lobe_height = 1.4
+shader_parameter/peak_height = 3.0
+shader_parameter/hill_falloff = 2.0
+shader_parameter/side_lift = 1.2
+shader_parameter/orb_lift = 0.0
+shader_parameter/pleats = 48
+shader_parameter/pleat_depth = 0.15
+shader_parameter/irregularity = 0.6
+shader_parameter/wobble = 0.6
+shader_parameter/wobble_freq = 14.0
+shader_parameter/wave_height = 0.25
+shader_parameter/wave_length = 5.0
+shader_parameter/wave_speed = 1.2
+shader_parameter/ripple_height = 0.08
+shader_parameter/ripple_speed = 1.5
+shader_parameter/wave_shimmer = 0.35
+shader_parameter/glow_color = Color(0.6, 0.85, 1, 1)
+shader_parameter/glow_strength = 2.5
+shader_parameter/glow_falloff = 3.0
+shader_parameter/valley_contrast = 2.5
+shader_parameter/lobe_valley = 0.1
+shader_parameter/cutoff = 0.01
+
+[sub_resource type="GDScript" id="GDScript_xo3er"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xo3er"]
+size = Vector3(100, 0.26367188, 27.334106)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sow03"]
+albedo_color = Color(0.17665294, 0.9999997, 0.9664027, 1)
+emission_enabled = true
+emission = Color(0.574546, 0.80939555, 0.903134, 1)
+emission_energy_multiplier = 10.8
+emission_on_uv2 = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_15d20"]
+material = SubResource("StandardMaterial3D_sow03")
+
+[sub_resource type="Environment" id="Environment_wninu"]
+background_mode = 1
+ambient_light_energy = 0.0
+glow_enabled = true
+glow_intensity = 0.34
+glow_bloom = 0.17
+glow_hdr_threshold = 1.28
+fog_light_color = Color(0.039215688, 0.078431375, 0.09411765, 1)
+fog_density = 0.0069
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0224
+volumetric_fog_albedo = Color(0.039215688, 0.078431375, 0.09411765, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wninu"]
+shader = ExtResource("4_uox7h")
+shader_parameter/amount = 0.0
+shader_parameter/whiteout = 0.0
+shader_parameter/lift_color = Color(0.32, 0.36, 0.4, 1)
+shader_parameter/lift_strength = 0.6
+shader_parameter/desaturate = 0.55
+shader_parameter/contrast_drop = 0.25
+shader_parameter/brighten = 0.3
+shader_parameter/whiteout_color = Color(0.93, 0.94, 0.95, 1)
+shader_parameter/keep_detail = 0.12
+shader_parameter/blur_amount = 0.004
+shader_parameter/orb_glow = 0.6
+
+[node name="Limbo" type="Node3D" unique_id=1503933116 node_paths=PackedStringArray("player", "orb", "rect")]
+script = ExtResource("1_ficgy")
+player = NodePath("CharacterBody3D2")
+orb = NodePath("Level/Node3D/Orb")
+rect = NodePath("CanvasLayer/ColorRect")
+
+[node name="CharacterBody3D2" parent="." unique_id=249520507 instance=ExtResource("1_sow03")]
+platform_floor_layers = 4294967294
+look_sensitivity = 0.003
+auto_bhop = false
+jump_enabled = false
+walk_speed = 4.0
+sprint_speed = 6.0
+camera_style = 2
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CharacterBody3D2" unique_id=1815813821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.700588, -0.70086956)
+light_color = Color(0.43529412, 0.65882355, 0.72156864, 1)
+light_energy = 0.493
+omni_range = 5.934
+
+[node name="SpotLight3D" type="SpotLight3D" parent="CharacterBody3D2" unique_id=1074000079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.211141, 1.65486)
+light_color = Color(0.43529412, 0.65882355, 0.72156864, 1)
+
+[node name="Level" type="Node3D" parent="." unique_id=1629098405]
+
+[node name="Floor" type="CSGBox3D" parent="Level" unique_id=112498782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5295789, 0)
+gi_mode = 0
+use_collision = true
+size = Vector3(1000, 1, 1000)
+material = SubResource("StandardMaterial3D_xo3er")
+
+[node name="Node3D" type="Node3D" parent="Level" unique_id=1227596222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18.426338)
+
+[node name="Cloth" type="MeshInstance3D" parent="Level/Node3D" unique_id=1091501116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08493686, -0.3598032, -28.64357)
+layers = 4
+mesh = SubResource("PlaneMesh_wninu")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_15d20")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level/Node3D/Cloth" unique_id=1399550714]
+script = SubResource("GDScript_xo3er")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Node3D/Cloth/StaticBody3D" unique_id=552302857]
+transform = Transform3D(1, 0, 0, 0, 0.9891322, -0.14702855, 0, 0.14702855, 0.9891322, -2.4287264, 2.1353154, 2.812477)
+shape = SubResource("BoxShape3D_xo3er")
+
+[node name="Orb" type="MeshInstance3D" parent="Level/Node3D" unique_id=246805634]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -0.032029152, 5.0276756, -29.7874)
+mesh = SubResource("SphereMesh_15d20")
+skeleton = NodePath("")
+script = ExtResource("3_qdy4s")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Level/Node3D/Orb" unique_id=1403171248]
+light_color = Color(0.8156863, 1, 1, 1)
+light_energy = 11.522
+shadow_enabled = true
+omni_range = 24.484
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=732036613]
+environment = SubResource("Environment_wninu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=699433909]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1532034387]
+material = SubResource("ShaderMaterial_wninu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
