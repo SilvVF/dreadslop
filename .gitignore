@@ -20,7 +20,6 @@ build/
 *.zip
 *.fbx
 *.wav
-*.ogg
 
 export_credentials.cfg
 
