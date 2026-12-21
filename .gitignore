@@ -8,18 +8,6 @@
 data_*/
 mono_crash.*.json
 
-# Exports and builds
-export/
-builds/
-build/
-*.exe
-*.pck
-*.apk
-*.aab
-*.dmg
-*.zip
-*.fbx
-
 export_credentials.cfg
 
 # Editor / OS junk
