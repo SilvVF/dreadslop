@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cf0s8ujbnxl5s"
+path="res://.godot/imported/tengah breath idle.ogg-0136c87ceefecef2c2c682e9609ab615.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/AudioClip/tengah breath idle.ogg"
+dest_files=["res://.godot/imported/tengah breath idle.ogg-0136c87ceefecef2c2c682e9609ab615.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

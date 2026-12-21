@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dakqxvml0bvot"
+path="res://.godot/imported/tengah last hit.ogg-d548c04f90a8fe634fd7002eab130625.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/AudioClip/tengah last hit.ogg"
+dest_files=["res://.godot/imported/tengah last hit.ogg-d548c04f90a8fe634fd7002eab130625.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

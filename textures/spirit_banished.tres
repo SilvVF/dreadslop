@@ -1,0 +1,383 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c0c2xbrq8auxm"]
+
+[ext_resource type="Texture2D" uid="uid://ch70a6m2m2mww" path="res://textures/Texture2D/spirit banished_00000.png" id="1_g8eyi"]
+[ext_resource type="Texture2D" uid="uid://dk32myfx4uom1" path="res://textures/Texture2D/ST_00000.png" id="1_yog54"]
+[ext_resource type="Texture2D" uid="uid://bdntgrdpk8unu" path="res://textures/Texture2D/ST_00001.png" id="2_pm80y"]
+[ext_resource type="Texture2D" uid="uid://crbvpmy5xhi2r" path="res://textures/Texture2D/spirit banished_00001.png" id="2_wjkvq"]
+[ext_resource type="Texture2D" uid="uid://ddcny2ar6t7w2" path="res://textures/Texture2D/spirit banished_00002.png" id="3_sh8i7"]
+[ext_resource type="Texture2D" uid="uid://c1mk0c41fya2v" path="res://textures/Texture2D/ST_00002.png" id="3_wy5o3"]
+[ext_resource type="Texture2D" uid="uid://4whe4c315m1g" path="res://textures/Texture2D/spirit banished_00003.png" id="4_cxvgw"]
+[ext_resource type="Texture2D" uid="uid://bq6wonw3p8s54" path="res://textures/Texture2D/ST_00003.png" id="4_hsatm"]
+[ext_resource type="Texture2D" uid="uid://cpi3d66mq3hlt" path="res://textures/Texture2D/spirit banished_00004.png" id="5_3haoa"]
+[ext_resource type="Texture2D" uid="uid://4lrpsvn2olaq" path="res://textures/Texture2D/ST_00004.png" id="5_8lemn"]
+[ext_resource type="Texture2D" uid="uid://x0cx0eitvikh" path="res://textures/Texture2D/spirit banished_00005.png" id="6_h5qae"]
+[ext_resource type="Texture2D" uid="uid://d1i4rm3wl6mto" path="res://textures/Texture2D/ST_00005.png" id="6_w3pb1"]
+[ext_resource type="Texture2D" uid="uid://c66w3muu2ynpg" path="res://textures/Texture2D/spirit banished_00006.png" id="7_bkx1l"]
+[ext_resource type="Texture2D" uid="uid://de0jkp1dep2cn" path="res://textures/Texture2D/ST_00006.png" id="7_vf8q3"]
+[ext_resource type="Texture2D" uid="uid://bmymgkanwc0ml" path="res://textures/Texture2D/spirit banished_00007.png" id="8_s38m0"]
+[ext_resource type="Texture2D" uid="uid://cqcvtdnjm55j6" path="res://textures/Texture2D/ST_00007.png" id="8_umcgc"]
+[ext_resource type="Texture2D" uid="uid://c4xkxspg7onwu" path="res://textures/Texture2D/ST_00008.png" id="9_np1av"]
+[ext_resource type="Texture2D" uid="uid://c37ehopypobt5" path="res://textures/Texture2D/spirit banished_00008.png" id="9_sgjnq"]
+[ext_resource type="Texture2D" uid="uid://b78msqpq87rks" path="res://textures/Texture2D/spirit banished_00009.png" id="10_gvl4f"]
+[ext_resource type="Texture2D" uid="uid://dwjmvxgxmpix1" path="res://textures/Texture2D/ST_00009.png" id="10_nkk4j"]
+[ext_resource type="Texture2D" uid="uid://bnc54hsi1wwbp" path="res://textures/Texture2D/spirit banished_00010.png" id="11_mjh3d"]
+[ext_resource type="Texture2D" uid="uid://cooa73qmxsqyh" path="res://textures/Texture2D/ST_00010.png" id="11_n6pcf"]
+[ext_resource type="Texture2D" uid="uid://b3qj5jo5pn2hk" path="res://textures/Texture2D/ST_00011.png" id="12_ojiep"]
+[ext_resource type="Texture2D" uid="uid://cudmoh1r57p4p" path="res://textures/Texture2D/spirit banished_00011.png" id="12_rr17x"]
+[ext_resource type="Texture2D" uid="uid://ponbpys7ldb7" path="res://textures/Texture2D/ST_00012.png" id="13_moogc"]
+[ext_resource type="Texture2D" uid="uid://cacftjaan58u2" path="res://textures/Texture2D/spirit banished_00012.png" id="13_uw636"]
+[ext_resource type="Texture2D" uid="uid://hhs4xjvtgj3s" path="res://textures/Texture2D/spirit banished_00013.png" id="14_02cnn"]
+[ext_resource type="Texture2D" uid="uid://cw6lka8acb8vq" path="res://textures/Texture2D/ST_00013.png" id="14_7mkja"]
+[ext_resource type="Texture2D" uid="uid://cyvtst4buphka" path="res://textures/Texture2D/ST_00014.png" id="15_3dagh"]
+[ext_resource type="Texture2D" uid="uid://bccbpbnmucgrt" path="res://textures/Texture2D/spirit banished_00014.png" id="15_lfh4p"]
+[ext_resource type="Texture2D" uid="uid://xx0e465havor" path="res://textures/Texture2D/ST_00015.png" id="16_6ixem"]
+[ext_resource type="Texture2D" uid="uid://dgatkbugaoacy" path="res://textures/Texture2D/spirit banished_00015.png" id="16_m6flt"]
+[ext_resource type="Texture2D" uid="uid://d3pyex8vrljbu" path="res://textures/Texture2D/ST_00016.png" id="17_c72vr"]
+[ext_resource type="Texture2D" uid="uid://buhkikc2wxgrx" path="res://textures/Texture2D/spirit banished_00016.png" id="17_u8kud"]
+[ext_resource type="Texture2D" uid="uid://cnt7r8i77mche" path="res://textures/Texture2D/spirit banished_00017.png" id="18_1vuec"]
+[ext_resource type="Texture2D" uid="uid://18fxku4p13w8" path="res://textures/Texture2D/ST_00017.png" id="18_ug6u0"]
+[ext_resource type="Texture2D" uid="uid://dgrhgighoeepu" path="res://textures/Texture2D/spirit banished_00018.png" id="19_8xqo8"]
+[ext_resource type="Texture2D" uid="uid://c4glbkn00jf07" path="res://textures/Texture2D/ST_00018.png" id="19_r4q1d"]
+[ext_resource type="Texture2D" uid="uid://65vic5ykiojf" path="res://textures/Texture2D/ST_00019.png" id="20_5kjps"]
+[ext_resource type="Texture2D" uid="uid://bi7kf7lq8hiw" path="res://textures/Texture2D/spirit banished_00019.png" id="20_nvsw3"]
+[ext_resource type="Texture2D" uid="uid://c8l72ea4grvta" path="res://textures/Texture2D/ST_00020.png" id="21_d0f7a"]
+[ext_resource type="Texture2D" uid="uid://x3f10o35xh7f" path="res://textures/Texture2D/spirit banished_00020.png" id="21_vwu0a"]
+[ext_resource type="Texture2D" uid="uid://xwulxcav463u" path="res://textures/Texture2D/ST_00021.png" id="22_3xnrk"]
+[ext_resource type="Texture2D" uid="uid://bkgpwu7npaolr" path="res://textures/Texture2D/spirit banished_00021.png" id="22_qgtu3"]
+[ext_resource type="Texture2D" uid="uid://c7hqany0l4j1n" path="res://textures/Texture2D/ST_00022.png" id="23_cqalh"]
+[ext_resource type="Texture2D" uid="uid://bo6w8finopm5h" path="res://textures/Texture2D/spirit banished_00022.png" id="23_k0d6w"]
+[ext_resource type="Texture2D" uid="uid://cjrx26xq7g1q3" path="res://textures/Texture2D/spirit banished_00023.png" id="24_8jbmw"]
+[ext_resource type="Texture2D" uid="uid://54yct027emre" path="res://textures/Texture2D/ST_00023.png" id="24_kq07k"]
+[ext_resource type="Texture2D" uid="uid://dvbhkx24ih3mx" path="res://textures/Texture2D/spirit banished_00024.png" id="25_bh8ar"]
+[ext_resource type="Texture2D" uid="uid://2s4dpp6v7xp0" path="res://textures/Texture2D/ST_00024.png" id="25_qvkbx"]
+[ext_resource type="Texture2D" uid="uid://o2ku55iu24cr" path="res://textures/Texture2D/ST_00025.png" id="26_m5qrh"]
+[ext_resource type="Texture2D" uid="uid://4dwfqmi7chpq" path="res://textures/Texture2D/spirit banished_00025.png" id="26_wfhmd"]
+[ext_resource type="Texture2D" uid="uid://bjjkgp6huqynn" path="res://textures/Texture2D/ST_00026.png" id="27_7go23"]
+[ext_resource type="Texture2D" uid="uid://c4l4hepreyhpy" path="res://textures/Texture2D/spirit banished_00026.png" id="27_et1vi"]
+[ext_resource type="Texture2D" uid="uid://bw7n0nc1amvqd" path="res://textures/Texture2D/ST_00027.png" id="28_j5myq"]
+[ext_resource type="Texture2D" uid="uid://iveth5bvjdiy" path="res://textures/Texture2D/spirit banished_00027.png" id="28_k0kvr"]
+[ext_resource type="Texture2D" uid="uid://blwqn2a8jqyb4" path="res://textures/Texture2D/ST_00028.png" id="29_bum87"]
+[ext_resource type="Texture2D" uid="uid://x7nkq3h8sdci" path="res://textures/Texture2D/spirit banished_00028.png" id="29_f3boq"]
+[ext_resource type="Texture2D" uid="uid://cyqmorejy1qi8" path="res://textures/Texture2D/spirit banished_00029.png" id="30_53qka"]
+[ext_resource type="Texture2D" uid="uid://bl7dnltjgjotw" path="res://textures/Texture2D/ST_00029.png" id="30_ob7ws"]
+[ext_resource type="Texture2D" uid="uid://6du56se5hhm4" path="res://textures/Texture2D/ST_00030.png" id="31_lq2kl"]
+[ext_resource type="Texture2D" uid="uid://keuopah6qer7" path="res://textures/Texture2D/spirit banished_00030.png" id="31_nby8i"]
+[ext_resource type="Texture2D" uid="uid://huductv4pcuk" path="res://textures/Texture2D/spirit banished_00031.png" id="32_yog54"]
+[ext_resource type="Texture2D" uid="uid://bvn584olydt31" path="res://textures/Texture2D/spirit banished_00032.png" id="33_pm80y"]
+[ext_resource type="Texture2D" uid="uid://cy65xevuew6ak" path="res://textures/Texture2D/spirit banished_00033.png" id="34_wy5o3"]
+[ext_resource type="Texture2D" uid="uid://dc6qoyx2hmk0a" path="res://textures/Texture2D/spirit banished_00034.png" id="35_hsatm"]
+[ext_resource type="Texture2D" uid="uid://shsrg8iswvqu" path="res://textures/Texture2D/spirit banished_00035.png" id="36_8lemn"]
+[ext_resource type="Texture2D" uid="uid://df8ky38rwjri1" path="res://textures/Texture2D/spirit banished_00036.png" id="37_w3pb1"]
+[ext_resource type="Texture2D" uid="uid://b2nx8psskgim3" path="res://textures/Texture2D/spirit banished_00037.png" id="38_vf8q3"]
+[ext_resource type="Texture2D" uid="uid://cnslrqutpjftd" path="res://textures/Texture2D/spirit banished_00038.png" id="39_umcgc"]
+[ext_resource type="Texture2D" uid="uid://br2olbepooak0" path="res://textures/Texture2D/spirit banished_00039.png" id="40_np1av"]
+[ext_resource type="Texture2D" uid="uid://b14pp12xfv1se" path="res://textures/Texture2D/spirit banished_00040.png" id="41_nkk4j"]
+[ext_resource type="Texture2D" uid="uid://cubwku2t1aasd" path="res://textures/Texture2D/spirit banished_00041.png" id="42_n6pcf"]
+[ext_resource type="Texture2D" uid="uid://btynem3rgmxbn" path="res://textures/Texture2D/spirit banished_00042.png" id="43_ojiep"]
+[ext_resource type="Texture2D" uid="uid://c4vuomlfl8aqx" path="res://textures/Texture2D/spirit banished_00043.png" id="44_moogc"]
+[ext_resource type="Texture2D" uid="uid://burjebmdeaugf" path="res://textures/Texture2D/spirit banished_00044.png" id="45_7mkja"]
+[ext_resource type="Texture2D" uid="uid://dik3wh6chnxvg" path="res://textures/Texture2D/spirit banished_00045.png" id="46_3dagh"]
+[ext_resource type="Texture2D" uid="uid://d4ju0v3r3b5xh" path="res://textures/Texture2D/spirit banished_00046.png" id="47_6ixem"]
+[ext_resource type="Texture2D" uid="uid://c5uxv1xfbsjup" path="res://textures/Texture2D/spirit banished_00047.png" id="48_c72vr"]
+[ext_resource type="Texture2D" uid="uid://c4xdhd44wp3nn" path="res://textures/Texture2D/spirit banished_00048.png" id="49_ug6u0"]
+[ext_resource type="Texture2D" uid="uid://cyrnetvw6vp5e" path="res://textures/Texture2D/spirit banished_00049.png" id="50_r4q1d"]
+[ext_resource type="Texture2D" uid="uid://bjwxdq6t70w1i" path="res://textures/Texture2D/spirit banished_00050.png" id="51_5kjps"]
+[ext_resource type="Texture2D" uid="uid://bodsrnlheq01f" path="res://textures/Texture2D/spirit banished_00051.png" id="52_d0f7a"]
+[ext_resource type="Texture2D" uid="uid://diqrnp0wxt8pm" path="res://textures/Texture2D/spirit banished_00052.png" id="53_3xnrk"]
+[ext_resource type="Texture2D" uid="uid://dhomka0pvvgdt" path="res://textures/Texture2D/spirit banished_00053.png" id="54_cqalh"]
+[ext_resource type="Texture2D" uid="uid://dskq4ojr6ckc0" path="res://textures/Texture2D/spirit banished_00054.png" id="55_kq07k"]
+[ext_resource type="Texture2D" uid="uid://q1fp2aysgrdv" path="res://textures/Texture2D/spirit banished_00055.png" id="56_qvkbx"]
+[ext_resource type="Texture2D" uid="uid://btqpl1p6h10dp" path="res://textures/Texture2D/spirit banished_00056.png" id="57_m5qrh"]
+[ext_resource type="Texture2D" uid="uid://chlmni3i5naoy" path="res://textures/Texture2D/spirit banished_00057.png" id="58_7go23"]
+[ext_resource type="Texture2D" uid="uid://p2mtqr3gvciv" path="res://textures/Texture2D/spirit banished_00058.png" id="59_j5myq"]
+[ext_resource type="Texture2D" uid="uid://cqjdfnh7rtxcc" path="res://textures/Texture2D/spirit banished_00059.png" id="60_bum87"]
+[ext_resource type="Texture2D" uid="uid://ceey3eux8kcfo" path="res://textures/Texture2D/spirit banished_00060.png" id="61_ob7ws"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_yog54")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_pm80y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wy5o3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hsatm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8lemn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_w3pb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_vf8q3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_umcgc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_np1av")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_nkk4j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_n6pcf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ojiep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_moogc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_7mkja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_3dagh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_6ixem")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_c72vr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ug6u0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_r4q1d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_5kjps")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_d0f7a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_3xnrk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_cqalh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_kq07k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_qvkbx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_m5qrh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_7go23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_j5myq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_bum87")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_ob7ws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_lq2kl")
+}],
+"loop": 0,
+"name": &"STSpirit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_g8eyi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wjkvq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_sh8i7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cxvgw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3haoa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_h5qae")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bkx1l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_s38m0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_sgjnq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_gvl4f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_mjh3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_rr17x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_uw636")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_02cnn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_lfh4p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_m6flt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_u8kud")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_1vuec")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_8xqo8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_nvsw3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_vwu0a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_qgtu3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_k0d6w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_8jbmw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_bh8ar")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_wfhmd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_et1vi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_k0kvr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_f3boq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_53qka")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_nby8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_yog54")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_pm80y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_wy5o3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_hsatm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_8lemn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_w3pb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_vf8q3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_umcgc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_np1av")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_nkk4j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_n6pcf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_ojiep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_moogc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_7mkja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_3dagh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_6ixem")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_c72vr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_ug6u0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_r4q1d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_5kjps")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_d0f7a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_3xnrk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_cqalh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_kq07k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_qvkbx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_m5qrh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_7go23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_j5myq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_bum87")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_ob7ws")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]

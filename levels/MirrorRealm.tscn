@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://bsdw6oj3486b7"]
+
+[ext_resource type="AudioStream" uid="uid://hh80q3w3ipt3" path="res://audio/AudioClip/BGM_00_00_MirrorRealm.ogg" id="1_1gmo1"]
+[ext_resource type="Script" uid="uid://c1fmrry43ji23" path="res://scripts/mirror_realm.gd" id="1_2l6y2"]
+[ext_resource type="AudioStream" uid="uid://cjdfynjqpduec" path="res://audio/AudioClip/enter_level.ogg" id="1_vmxsm"]
+[ext_resource type="Texture2D" uid="uid://dhfv058nbesw2" path="res://textures/Texture2D/T_00_KarpetMerah_A.png" id="2_mdmsi"]
+[ext_resource type="PackedScene" uid="uid://f6kx848g5bco" path="res://FPSController/FPSController.tscn" id="2_ppbfp"]
+[ext_resource type="Texture2D" uid="uid://cgokvsl0yv7ne" path="res://textures/Texture2D/T_00_KarpetMerah_N.png" id="3_ueag7"]
+[ext_resource type="PackedScene" uid="uid://f4u4g18ur7oa" path="res://models/chandelier.tscn" id="3_vmxsm"]
+[ext_resource type="Texture2D" uid="uid://ou5xlkg4vo1s" path="res://textures/Texture2D/T_04_LantaiKeramik-a_D.png" id="5_vi7y2"]
+[ext_resource type="Texture2D" uid="uid://w3fnas8mplqs" path="res://textures/Texture2D/T_01_LantaiRumah-a_N.png" id="6_2bqhr"]
+[ext_resource type="Texture2D" uid="uid://cojlfmv78k75h" path="res://textures/Texture2D/T_00_TembokKotor_D.png" id="7_2bqhr"]
+[ext_resource type="PackedScene" uid="uid://b2ooum40dgl55" path="res://models/mirror_realm_door.tscn" id="8_0re7v"]
+
+[sub_resource type="Environment" id="Environment_wninu"]
+background_mode = 1
+ambient_light_color = Color(0.039215688, 0.03137255, 0.023529412, 1)
+ambient_light_energy = 0.05
+tonemap_mode = 2
+ssao_enabled = true
+sdfgi_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15d20"]
+albedo_texture = ExtResource("2_mdmsi")
+normal_enabled = true
+normal_texture = ExtResource("3_ueag7")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 0.32987696
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wninu"]
+albedo_texture = ExtResource("5_vi7y2")
+normal_enabled = true
+detail_normal = ExtResource("6_2bqhr")
+uv1_triplanar = true
+uv2_triplanar_sharpness = 0.088388465
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vv188"]
+albedo_texture = ExtResource("7_2bqhr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vmxsm"]
+albedo_texture = ExtResource("7_2bqhr")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6bj4y"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1gmo1"]
+albedo_texture = ExtResource("7_2bqhr")
+
+[node name="MirrorRealm" type="Node3D" unique_id=1906693267]
+script = ExtResource("1_2l6y2")
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=1537570862]
+stream = ExtResource("1_1gmo1")
+volume_db = -10.0
+parameters/looping = true
+
+[node name="EnterLevelPlayer" type="AudioStreamPlayer" parent="." unique_id=499631370]
+stream = ExtResource("1_vmxsm")
+autoplay = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1249446196]
+environment = SubResource("Environment_wninu")
+
+[node name="CharacterBody3D" parent="." unique_id=249520507 instance=ExtResource("2_ppbfp")]
+platform_floor_layers = 4294967294
+look_sensitivity = 0.003
+auto_bhop = false
+jump_enabled = false
+walk_speed = 4.0
+sprint_speed = 6.0
+camera_style = 2
+
+[node name="Room" type="Node3D" parent="." unique_id=1006127383]
+
+[node name="Floor" type="Node3D" parent="Room" unique_id=736178899]
+
+[node name="Carpet" type="CSGBox3D" parent="Room/Floor" unique_id=1737238301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, -2.5, -0.004)
+use_collision = true
+size = Vector3(30, 5, 70)
+material = SubResource("StandardMaterial3D_15d20")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Room/Floor" unique_id=1542416204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, -2.5, -0.004)
+use_collision = true
+size = Vector3(33, 4.95, 100)
+material = SubResource("StandardMaterial3D_wninu")
+
+[node name="Wall" type="Node3D" parent="Room" unique_id=452690470]
+
+[node name="Door" parent="Room/Wall" unique_id=1934130368 instance=ExtResource("8_0re7v")]
+transform = Transform3D(1, 0, 0, 0, 1.68, 0, 0, 0, 1.9200001, -16.434025, 0, -3.840808)
+target_level = "uid://c8nccmpj7dlq2"
+
+[node name="Door2" parent="Room/Wall" unique_id=173491273 instance=ExtResource("8_0re7v")]
+transform = Transform3D(1, 0, 0, 0, 1.68, 0, 0, 0, 1.9200001, -16.434025, 0, 1.4166341)
+tile = 1
+
+[node name="Door3" parent="Room/Wall" unique_id=309302271 instance=ExtResource("8_0re7v")]
+transform = Transform3D(1, 0, 0, 0, 1.68, 0, 0, 0, 1.9200001, -16.434025, 0, 6.5054564)
+tile = 2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Room/Wall" unique_id=2089038564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.9679, 0, 0)
+material_override = SubResource("StandardMaterial3D_vv188")
+use_collision = true
+size = Vector3(1, 30, 100)
+material = SubResource("StandardMaterial3D_vmxsm")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Room/Wall" unique_id=2034183946]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.549, 16.95958, 0.758)
+cast_shadow = 0
+size = Vector3(1, 40, 100)
+material = SubResource("StandardMaterial3D_6bj4y")
+
+[node name="Chandelier" parent="Room/Wall/CSGBox3D5" unique_id=296976384 instance=ExtResource("3_vmxsm")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 4.8361588, 0.5490002, -0.758)
+
+[node name="Chandelier2" parent="Room/Wall/CSGBox3D5" unique_id=33857118 instance=ExtResource("3_vmxsm")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 4.8361588, 0.54900014, -23.315453)
+
+[node name="Chandelier3" parent="Room/Wall/CSGBox3D5" unique_id=1492899086 instance=ExtResource("3_vmxsm")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 4.8361588, 0.54900014, 34.875412)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Room/Wall" unique_id=2102403521]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -49.438774)
+material_override = SubResource("StandardMaterial3D_vv188")
+use_collision = true
+size = Vector3(1, 30, 100)
+material = SubResource("StandardMaterial3D_vmxsm")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Room/Wall" unique_id=1312437267]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 50.02923)
+material_override = SubResource("StandardMaterial3D_vv188")
+use_collision = true
+size = Vector3(1, 30, 100)
+material = SubResource("StandardMaterial3D_vmxsm")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Room/Wall" unique_id=215531971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.004345, 9.536743e-07, -0.029598236)
+use_collision = true
+size = Vector3(1, 30, 100)
+material = SubResource("StandardMaterial3D_1gmo1")

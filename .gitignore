@@ -1,0 +1,35 @@
+# Godot 4+ generated files
+.godot/
+*.translation
+
+# Godot 3 / mono (harmless to keep)
+.import/
+.mono/
+data_*/
+mono_crash.*.json
+
+# Exports and builds
+export/
+builds/
+build/
+*.exe
+*.pck
+*.apk
+*.aab
+*.dmg
+*.zip
+*.fbx
+*.wav
+*.png
+*.ogg
+
+export_credentials.cfg
+
+# Editor / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.blend1
+*.blend2

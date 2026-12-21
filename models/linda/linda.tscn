@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cd3pub7fpejk8"]
+
+[ext_resource type="PackedScene" uid="uid://benq3v8nbvaax" path="res://FPSController/anims/Linda.fbx" id="1_bqace"]
+
+[node name="Linda" unique_id=1456356912 instance=ExtResource("1_bqace")]

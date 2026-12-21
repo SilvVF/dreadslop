@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://1yqa08vo4ogr"
+path="res://.godot/imported/interior render 001.ogg-56e05ebf8858ce8d968482895824d1c3.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/AudioClip/interior render 001.ogg"
+dest_files=["res://.godot/imported/interior render 001.ogg-56e05ebf8858ce8d968482895824d1c3.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

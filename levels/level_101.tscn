@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c8nccmpj7dlq2"]
+
+[ext_resource type="PackedScene" uid="uid://f6kx848g5bco" path="res://FPSController/FPSController.tscn" id="1_55drh"]
+[ext_resource type="Script" uid="uid://chjk0754jth8g" path="res://scripts/level_101.gd" id="1_q233n"]
+[ext_resource type="Texture2D" uid="uid://cihj4q2q6t3n3" path="res://textures/Texture2D/17_grass_leaves.png" id="2_oeim1"]
+[ext_resource type="Texture2D" uid="uid://bgo0sjoj1r00b" path="res://textures/Texture2D/17_grass_leaves_normal.png" id="3_fuiaf"]
+[ext_resource type="AudioStream" uid="uid://cjdfynjqpduec" path="res://audio/AudioClip/enter_level.ogg" id="4_fuiaf"]
+[ext_resource type="Shader" uid="uid://dtfcech1jynib" path="res://shaders/level_101.gdshader" id="6_fuiaf"]
+[ext_resource type="Cubemap" uid="uid://df1sbtkipbuql" path="res://skyboxes/DawnDusk/DawnDusk_cubemap.res" id="7_ufsch"]
+[ext_resource type="PackedScene" uid="uid://ciab22mngkufm" path="res://levels/ChaserEnemy.tscn" id="8_8g1n7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ufsch"]
+albedo_texture = ExtResource("2_oeim1")
+normal_enabled = true
+normal_texture = ExtResource("3_fuiaf")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 0.3660218
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dwj4k"]
+shader = ExtResource("6_fuiaf")
+shader_parameter/source_panorama = ExtResource("7_ufsch")
+shader_parameter/exposure = 1.0
+shader_parameter/zenith_color = Color(0.2, 0.28, 0.36, 1)
+shader_parameter/horizon_color = Color(0.48, 0.43, 0.37, 1)
+
+[sub_resource type="Sky" id="Sky_oeim1"]
+sky_material = SubResource("ShaderMaterial_dwj4k")
+
+[sub_resource type="Environment" id="Environment_wninu"]
+background_mode = 2
+sky = SubResource("Sky_oeim1")
+
+[node name="LEVEL_101" type="Node3D" unique_id=929153744 node_paths=PackedStringArray("player")]
+script = ExtResource("1_q233n")
+player = NodePath("CharacterBody3D")
+outdoors_track = "uid://duujyhlt4ujm2"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1913885191]
+material_override = SubResource("StandardMaterial3D_ufsch")
+use_collision = true
+size = Vector3(100, 1, 100)
+
+[node name="CharacterBody3D" parent="." unique_id=249520507 instance=ExtResource("1_55drh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5663382, 0)
+platform_floor_layers = 4294967294
+look_sensitivity = 0.003
+auto_bhop = false
+jump_enabled = false
+walk_speed = 4.0
+sprint_speed = 6.0
+camera_style = 2
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=1490404372]
+
+[node name="EnterLevelPlayer" type="AudioStreamPlayer" parent="." unique_id=1702950392]
+stream = ExtResource("4_fuiaf")
+autoplay = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1088454209]
+environment = SubResource("Environment_wninu")
+
+[node name="ChaserEnemy" parent="." unique_id=215801540 node_paths=PackedStringArray("target") instance=ExtResource("8_8g1n7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.225541, -19.996046)
+target = NodePath("../CharacterBody3D")
+windup_time = 0.0
+strike_time = 0.0
+recovery_time = 2.0

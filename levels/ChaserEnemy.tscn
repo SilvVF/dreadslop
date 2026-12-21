@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://ciab22mngkufm"]
+
+[ext_resource type="Script" uid="uid://di20tu68u3ubh" path="res://levels/test_enemy.gd" id="1_a214g"]
+[ext_resource type="AudioStream" uid="uid://nt8vxniwa6lr" path="res://audio/AudioClip/sundel_hit_1.ogg" id="2_5xvjg"]
+[ext_resource type="Texture2D" uid="uid://wtwsqklx0vo5" path="res://textures/Texture2D/e_ghostface_andrewsmith.png" id="3_ndi12"]
+[ext_resource type="Script" uid="uid://dtd88u6efnkqv" path="res://FPSController/BanishableComponent.gd" id="4_i0dsa"]
+[ext_resource type="Script" uid="uid://ci62j6rlc8l8q" path="res://scripts/EnemeyComponent.gd" id="5_b4hc0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wninu"]
+size = Vector3(1.472, 2.382, 1.703)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wninu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wninu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gu2di"]
+albedo_texture = ExtResource("3_ndi12")
+
+[node name="ChaserEnemy" type="CharacterBody3D" unique_id=215801540 node_paths=PackedStringArray("attack_component", "banish_component")]
+collision_layer = 4
+script = ExtResource("1_a214g")
+attack_component = NodePath("KnockdownAttackComponent")
+banish_component = NodePath("BanishableComponent")
+
+[node name="HitboxArea3D" type="Area3D" parent="." unique_id=239762126]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxArea3D" unique_id=920979658]
+shape = SubResource("BoxShape3D_wninu")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1045228255]
+stream = ExtResource("2_5xvjg")
+volume_db = -15.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1225567470]
+shape = SubResource("CapsuleShape3D_wninu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1919417698]
+mesh = SubResource("CapsuleMesh_wninu")
+surface_material_override/0 = SubResource("StandardMaterial3D_gu2di")
+
+[node name="BanishableComponent" type="Node" parent="." unique_id=1523020865 node_paths=PackedStringArray("parent", "hit_player")]
+script = ExtResource("4_i0dsa")
+parent = NodePath("..")
+enemey_id = "Test"
+hit_player = NodePath("../AudioStreamPlayer3D")
+metadata/_custom_type_script = "uid://dtd88u6efnkqv"
+
+[node name="KnockdownAttackComponent" type="Node" parent="." unique_id=912276898 node_paths=PackedStringArray("hitbox", "banishable")]
+script = ExtResource("5_b4hc0")
+hitbox = NodePath("../HitboxArea3D")
+banishable = NodePath("../BanishableComponent")
+damage = 50.0
+metadata/_custom_type_script = "uid://ci62j6rlc8l8q"
