@@ -19,7 +19,6 @@ build/
 *.dmg
 *.zip
 *.fbx
-*.wav
 
 export_credentials.cfg
 
