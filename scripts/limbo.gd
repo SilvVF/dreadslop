@@ -3,7 +3,6 @@ extends Node
 @export var player: CharacterBody3D
 @export var orb: Node3D
 @export var rect: ColorRect
-@export_file("*.tscn") var next_level: String
 
 @export var start_distance := 25.0
 @export var end_distance := 4.0
@@ -36,4 +35,4 @@ func _finish() -> void:
 	tw.tween_method(func(v: float): mat.set_shader_parameter("whiteout", v), start, 1.0, fade_time)
 	await tw.finished
 	await get_tree().create_timer(0.5).timeout   # hold on the white frame briefly
-	get_tree().change_scene_to_file(next_level)
+	SceneManager.next_level()

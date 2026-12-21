@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ciab22mngkufm"]
 
-[ext_resource type="Script" uid="uid://di20tu68u3ubh" path="res://levels/test_enemy.gd" id="1_a214g"]
+[ext_resource type="Script" uid="uid://di20tu68u3ubh" path="res://scripts/test_enemy.gd" id="1_a214g"]
 [ext_resource type="AudioStream" uid="uid://nt8vxniwa6lr" path="res://audio/AudioClip/sundel_hit_1.ogg" id="2_5xvjg"]
 [ext_resource type="Texture2D" uid="uid://wtwsqklx0vo5" path="res://textures/Texture2D/e_ghostface_andrewsmith.png" id="3_ndi12"]
 [ext_resource type="Script" uid="uid://dtd88u6efnkqv" path="res://FPSController/BanishableComponent.gd" id="4_i0dsa"]

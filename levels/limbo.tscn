@@ -94,7 +94,6 @@ script = ExtResource("1_ficgy")
 player = NodePath("CharacterBody3D")
 orb = NodePath("Level/Node3D/Orb")
 rect = NodePath("CanvasLayer/ColorRect")
-next_level = "uid://bsdw6oj3486b7"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2069145417]
 stream = ExtResource("6_n72bc")

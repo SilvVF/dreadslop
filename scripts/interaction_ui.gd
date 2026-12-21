@@ -77,9 +77,6 @@ func show_hint(action: String = "interact") -> void:
 func ask_enter(scene_path: String, message: String = "Are you sure you want to enter this realm?", tile: int = 0) -> void:
 	if _dialog.visible:
 		return
-#	if scene_path.is_empty():
-#		push_warning("InteractionUI.ask_enter: this door has no Target Level set.")
-#		return
 	_pending_scene = scene_path
 	_dialog_label.text = message
 	_set_background(tile)
@@ -95,12 +92,10 @@ func ask_enter(scene_path: String, message: String = "Are you sure you want to e
 func _on_ok() -> void:
 	var path := _pending_scene
 	_close()
-	# Use the SceneManager autoload (fade to white) if you have one.
-	var mgr := get_node_or_null("/root/SceneManager")
-	if mgr and mgr.has_method("go_to"):
-		mgr.go_to(path)
-	else:
-		get_tree().change_scene_to_file(path)
+	if path.is_empty():
+		push_warning("InteractionUI: door has no Target Level set.")
+		return
+	SceneManager.go_to_level(path)
  
  
 func _on_cancel() -> void:
