@@ -10,3 +10,4 @@ mono_crash.*.json
 
 export_credentials.cfg
 *.tmp
+/bin
