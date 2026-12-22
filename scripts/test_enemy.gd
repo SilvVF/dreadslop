@@ -1,7 +1,7 @@
 class_name ChaserEnemy
 extends CharacterBody3D
  
-enum State { CHASE, WINDUP, STRIKE, RECOVERY, ANIMATED }
+enum State { CHASE, WINDUP, CHARGE_MISS, STRIKE, RECOVERY, ANIMATED, CHARGE }
  
 @export var target: FPSController
 @export var attack_component: KnockdownAttackComponent
@@ -64,6 +64,8 @@ func _physics_process(delta: float) -> void:
 	match _state:
 		State.CHASE:
 			_process_chase()
+			if _state_time >= 10.0:
+				_enter(State.CHARGE)
  
 		State.WINDUP:
 			_stop()
@@ -77,15 +79,27 @@ func _physics_process(delta: float) -> void:
 			if _state_time >= strike_time:
 				attack_component.disable_hitbox()
 				_enter(State.RECOVERY)
- 
+		
+		State.CHARGE_MISS:
+			velocity.move_toward(Vector3.ZERO, charge_speed * delta) 
+			if _state_time >= recovery_time:
+				attack_component.disable_hitbox()
+				_enter(State.CHASE)
 		State.RECOVERY:
 			_stop()
 			if _state_time >= recovery_time:
-				_enter(State.CHASE)
+				_enter(State.CHARGE)
  
 		State.ANIMATED:
 			# The animation's Call Method track opens and closes the hitbox.
 			_stop()
+		
+		State.CHARGE:
+			var done := _process_charge()
+			if done:
+				charge_direction = Vector3.ZERO
+				_enter(State.CHARGE_MISS)
+				
  
 	move_and_slide()
  
@@ -93,7 +107,80 @@ func _physics_process(delta: float) -> void:
 # --------------------------------------------------
 # CHASE
 # --------------------------------------------------
+
+var charge_speed := 15.0
+var charge_direction := Vector3.ZERO
+func _redirect_charge_to_player() -> void:
+	var r: Vector3 = target.global_position - global_position
+	r.y = 0.0
+
+	var target_v: Vector3 = target.velocity
+	target_v.y = 0.0
+
+	var t := intercept_time(r, target_v, charge_speed)
+	var aim_offset := r
+	if t > 0.0:
+		aim_offset = r + target_v * t
+
+	if not aim_offset.is_zero_approx():
+		charge_direction = aim_offset.normalized()
+
+func _process_charge() -> bool:
+	if wait_while_player_down and not target.can_be_knocked_down():
+		return true
+	
+	if charge_direction == Vector3.ZERO:
+		_redirect_charge_to_player()
+	
+	velocity.x = charge_direction.x * charge_speed
+	velocity.z = charge_direction.z * charge_speed
+	velocity.y = 0.0
+	var to_target := target.global_position - global_position
+	to_target.y = 0.0
  
+	# No attack range: the enemy keeps walking until its hitbox touches the player.
+	var touching := attack_component != null and attack_component.is_target_in_hitbox()
+
+	if touching:
+		attack_component.enable_hitbox()
+		if attack_component and attack_component.can_attack():
+			attack_component.start_attack()
+			
+		elif debug_prints and Engine.get_physics_frames() % 60 == 0:
+			print("ChaserEnemy: touching player, waiting (cooldown or banished)")
+		return true
+
+	if to_target.dot(charge_direction) <= 0.0:
+		return true
+	return false
+
+func intercept_time(r: Vector3, target_v: Vector3, sp: float) -> float:
+	var a := target_v.dot(target_v) - sp * sp
+	var b := 2.0 * r.dot(target_v)
+	var c := r.dot(r)
+
+	if absf(a) < 0.0001:
+		if absf(b) < 0.0001:
+			return -1.0
+		var t := -c / b
+		return t if t > 0.0 else -1.0
+
+	var discriminant := b * b - 4.0 * a * c
+	if discriminant < 0.0:
+		return -1.0 # No intercept with these speeds and velocities.
+
+	var root := sqrt(discriminant)
+	var t1 := (-b - root) / (2.0 * a)
+	var t2 := (-b + root) / (2.0 * a)
+
+	if t1 > 0.0 and t2 > 0.0:
+		return minf(t1, t2)
+	if t1 > 0.0:
+		return t1
+	if t2 > 0.0:
+		return t2
+	return -1.0
+
 func _process_chase() -> void:
 	if wait_while_player_down and not target.can_be_knocked_down():
 		_stop()

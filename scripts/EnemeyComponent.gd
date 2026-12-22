@@ -81,7 +81,7 @@ func can_attack() -> bool:
 # Call when an attack begins (when you start the attack animation).
 func start_attack() -> void:
 	_next_attack_msec = Time.get_ticks_msec() + int(attack_cooldown * 1000.0)
-
+	
 
 # Call at the impact frame of the attack animation (Call Method track).
 func enable_hitbox() -> void:

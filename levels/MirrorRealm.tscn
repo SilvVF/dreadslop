@@ -11,6 +11,13 @@
 [ext_resource type="Texture2D" uid="uid://w3fnas8mplqs" path="res://textures/Texture2D/T_01_LantaiRumah-a_N.png" id="6_2bqhr"]
 [ext_resource type="Texture2D" uid="uid://cojlfmv78k75h" path="res://textures/Texture2D/T_00_TembokKotor_D.png" id="7_2bqhr"]
 [ext_resource type="PackedScene" uid="uid://b2ooum40dgl55" path="res://models/mirror_realm_door.tscn" id="8_0re7v"]
+[ext_resource type="Texture2D" uid="uid://d1pjy8r4no7t4" path="res://textures/Texture2D/T_00_Reveal_1.png" id="12_t8dkp"]
+[ext_resource type="Texture2D" uid="uid://de8d3w4dukh1i" path="res://textures/Texture2D/T_00_Reveal_2.png" id="13_q0gyb"]
+[ext_resource type="Texture2D" uid="uid://bfr8k6os282ni" path="res://textures/Texture2D/T_00_Reveal_3.png" id="14_55grb"]
+[ext_resource type="Texture2D" uid="uid://qciao5knt4ja" path="res://textures/Texture2D/T_00_Reveal_4.png" id="15_73xu4"]
+[ext_resource type="Texture2D" uid="uid://bp5tgisssac2k" path="res://textures/Texture2D/T_00_Reveal_5.png" id="16_bat4u"]
+[ext_resource type="Texture2D" uid="uid://gknduu4b5b2p" path="res://textures/Texture2D/T_00_Reveal_6.png" id="17_2r7mv"]
+[ext_resource type="Texture2D" uid="uid://dwy5rjg1qn0av" path="res://textures/Texture2D/T_00_Reveal_7.png" id="18_v1ds1"]
 
 [sub_resource type="Environment" id="Environment_wninu"]
 background_mode = 1
@@ -49,6 +56,40 @@ albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1gmo1"]
 albedo_texture = ExtResource("7_2bqhr")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cbpyn"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_t8dkp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_q0gyb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_55grb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_73xu4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_bat4u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_2r7mv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_v1ds1")
+}],
+"loop": 1,
+"name": &"reveal",
+"speed": 5.0
+}]
 
 [node name="MirrorRealm" type="Node3D" unique_id=1906693267]
 script = ExtResource("1_2l6y2")
@@ -145,3 +186,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.004345, 9.536743e-07, -0.0
 use_collision = true
 size = Vector3(1, 30, 100)
 material = SubResource("StandardMaterial3D_1gmo1")
+
+[node name="Overlay" type="Control" parent="." unique_id=454562318]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RevealAnimatedSprite" type="AnimatedSprite2D" parent="Overlay" unique_id=397117848]
+unique_name_in_owner = true
+position = Vector2(578, 312)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_cbpyn")
+animation = &"reveal"
