@@ -1140,37 +1140,33 @@ func _handle_air_physics(delta: float) -> void:
 # --------------------------------------------------
 
 func _handle_ground_physics(delta: float) -> void:
-	# Apply friction to horizontal velocity only.
-	var horizontal_velocity := Vector3(
-		velocity.x,
-		0.0,
-		velocity.z
-	)
+	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
 
-	var control = maxf(horizontal_velocity.length(), ground_decel)
-	var drop = control * ground_friction * delta
-	var new_speed = maxf(
-		horizontal_velocity.length() - drop,
-		0.0
-	)
+	# Friction
+	var speed := horizontal.length()
+	if speed > 0.0:
+		var drop := maxf(speed, ground_decel) * ground_friction * delta
+		horizontal *= maxf(speed - drop, 0.0) / speed
 
-	if horizontal_velocity.length() > 0.0:
-		new_speed /= horizontal_velocity.length()
+	# Separate the input's direction from how far it's pushed.
+	var input_strength := minf(wish_dir.length(), 1.0)
 
-	horizontal_velocity *= new_speed
+	if input_strength > 0.0:
+		var direction := wish_dir.normalized()
+		var wish_speed := get_move_speed() * input_strength
 
-	velocity.x = horizontal_velocity.x
-	velocity.z = horizontal_velocity.z
+		# Acceleration may not push total speed above this. Using the current
+		# speed when it's higher keeps momentum from bhops and sprinting.
+		var speed_limit := maxf(horizontal.length(), wish_speed)
 
-	# Accelerate toward requested ground speed.
-	var cur_speed_in_wish_dir = self.velocity.dot(wish_dir)
-	var add_speed_till_cap = get_move_speed() - cur_speed_in_wish_dir
+		var add_speed := wish_speed - horizontal.dot(direction)
+		if add_speed > 0.0:
+			var accel := crouch_ground_accel if is_crouched else ground_accel
+			horizontal += direction * minf(accel * delta * wish_speed, add_speed)
+			horizontal = horizontal.limit_length(speed_limit)
 
-	if add_speed_till_cap > 0:
-		var accel = crouch_ground_accel if is_crouched else ground_accel
-		var accel_speed = accel * delta * get_move_speed()
-		accel_speed = min(accel_speed, add_speed_till_cap)
-		self.velocity += accel_speed * wish_dir
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
 
 	_headbob_effect(delta)
 
