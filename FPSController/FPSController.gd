@@ -175,11 +175,8 @@ func _ready() -> void:
 #   KnockedDown --(At End, Auto)--> GettingUp --(At End, Auto)--> Standing
 # Controls are locked whenever the state machine is in KnockedDown or GettingUp.
 
-func _get_state_playbacks() -> Array[AnimationNodeStateMachinePlayback]:
-	return [
-		animation_tree.get("parameters/AnimationNodeStateMachine/playback"),
-		animation_tree.get("parameters/AnimationNodeStateMachine2/playback"),
-	]
+func _get_state_playback() -> AnimationNodeStateMachinePlayback:
+	return animation_tree.get("parameters/AnimationNodeStateMachine/playback")
 
 
 # True while the player can't move, crouch, jump or raise the phone.
@@ -260,8 +257,7 @@ func _enter_sequence(start_state: StringName) -> void:
 	animation_tree.is_sprinting = false
 
 	# start() jumps straight to the given state, even mid-air or while crouching.
-	for pb in _get_state_playbacks():
-		pb.start(start_state)
+	_get_state_playback().start(start_state)
 
 # --------------------------------------------------
 # FOOTSTEPS
@@ -630,19 +626,9 @@ func update_animations(delta: float) -> void:
 			_crouch_blend_position
 		)
 
-		animation_tree.set(
-			"parameters/AnimationNodeStateMachine2/Crouched/CrouchBlendSpace2D/blend_position",
-			_crouch_blend_position
-		)
-
 	elif Input.is_action_pressed("sprint"):
 		animation_tree.set(
 			"parameters/AnimationNodeStateMachine/Standing/RunBlendSpace2D/blend_position",
-			rel_vel_xz
-		)
-
-		animation_tree.set(
-			"parameters/AnimationNodeStateMachine2/Standing/RunBlendSpace2D/blend_position",
 			rel_vel_xz
 		)
 
@@ -651,12 +637,6 @@ func update_animations(delta: float) -> void:
 			"parameters/AnimationNodeStateMachine/Standing/WalkBlendSpace2D/blend_position",
 			rel_vel_xz
 		)
-
-		animation_tree.set(
-			"parameters/AnimationNodeStateMachine2/Standing/WalkBlendSpace2D/blend_position",
-			rel_vel_xz
-		)
-
 
 # --------------------------------------------------
 # PROCESS

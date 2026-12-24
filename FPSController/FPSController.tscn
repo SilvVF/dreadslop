@@ -1494,11 +1494,6 @@ states/Start/position = Vector2(-84, -1)
 transitions = ["Start", "Standing", SubResource("AnimationNodeStateMachineTransition_jd5yv"), "Standing", "Crouched", SubResource("AnimationNodeStateMachineTransition_fqfwa"), "Crouched", "Standing", SubResource("AnimationNodeStateMachineTransition_nyndn"), "GettingUp", "Standing", SubResource("AnimationNodeStateMachineTransition_4txh6"), "KnockedDown", "GettingUp", SubResource("AnimationNodeStateMachineTransition_xfano")]
 graph_offset = Vector2(-562.774, -33.197006)
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_0eip5"]
-resource_local_to_scene = true
-filters = ["Skeleton3D/BoneAttachment3D/00_linda_hp_mesh:position", "Skeleton3D/BoneAttachment3D/00_linda_hp_mesh:rotation", "Skeleton3D/BoneAttachment3D/00_linda_hp_mesh:scale"]
-sync = true
-
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_836tn"]
 resource_local_to_scene = true
 filter_enabled = true
@@ -1833,25 +1828,21 @@ states/Start/position = Vector2(115, 83)
 graph_offset = Vector2(-151, -55)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_pin2q"]
-graph_offset = Vector2(-361.22723, 1623.8655)
-nodes/output/position = Vector2(672, 2672)
+graph_offset = Vector2(-477.17584, 1240.3141)
+nodes/output/position = Vector2(530, 3620)
 nodes/weaponbs/node = SubResource("AnimationNodeStateMachine_rftgu")
-nodes/weaponbs/position = Vector2(-64, 3760)
+nodes/weaponbs/position = Vector2(-490, 4000)
 nodes/HoldPhone/node = SubResource("AnimationNodeBlend2_836tn")
-nodes/HoldPhone/position = Vector2(256, 3344)
+nodes/HoldPhone/position = Vector2(-70, 3530)
 nodes/AnimationNodeStateMachine/node = SubResource("AnimationNodeStateMachine_l0k54")
-nodes/AnimationNodeStateMachine/position = Vector2(-64, 2992)
+nodes/AnimationNodeStateMachine/position = Vector2(-530, 3510)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_rnxou")
-nodes/Animation/position = Vector2(-64, 2512)
+nodes/Animation/position = Vector2(-510, 3700)
 "nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_dtaah")
-"nodes/Animation 2/position" = Vector2(-64, 2752)
+"nodes/Animation 2/position" = Vector2(-80, 3800)
 nodes/TakePicture/node = SubResource("AnimationNodeBlend2_dtaah")
-nodes/TakePicture/position = Vector2(256, 2688)
-nodes/FullBlend/node = SubResource("AnimationNodeBlend2_0eip5")
-nodes/FullBlend/position = Vector2(464, 2656)
-nodes/AnimationNodeStateMachine2/node = SubResource("AnimationNodeStateMachine_l0k54")
-nodes/AnimationNodeStateMachine2/position = Vector2(-64, 3376)
-node_connections = [&"output", 0, &"FullBlend", &"HoldPhone", 0, &"AnimationNodeStateMachine2", &"HoldPhone", 1, &"Animation", &"TakePicture", 0, &"AnimationNodeStateMachine", &"TakePicture", 1, &"Animation 2", &"FullBlend", 0, &"TakePicture", &"FullBlend", 1, &"HoldPhone"]
+nodes/TakePicture/position = Vector2(270, 3550)
+node_connections = [&"output", 0, &"TakePicture", &"HoldPhone", 0, &"AnimationNodeStateMachine", &"HoldPhone", 1, &"Animation", &"TakePicture", 0, &"HoldPhone", &"TakePicture", 1, &"Animation 2"]
 
 [sub_resource type="GDScript" id="GDScript_vkcri"]
 script/source = "extends AnimationTree
@@ -2731,7 +2722,7 @@ libraries/ = SubResource("AnimationLibrary_lwi0t")
 root_node = NodePath("../Linda")
 tree_root = SubResource("AnimationNodeBlendTree_pin2q")
 anim_player = NodePath("../Linda/AnimationPlayer")
-parameters/HoldPhone/blend_amount = 1.0
+parameters/HoldPhone/blend_amount = 0.0
 parameters/AnimationNodeStateMachine/Crouched/CrouchBlendSpace2D/blend_position = Vector2(0, 0)
 parameters/AnimationNodeStateMachine/Crouched/CrouchBlendSpace2D/observer = null
 parameters/AnimationNodeStateMachine/Standing/RunBlendSpace2D/blend_position = Vector2(0, 0)
@@ -2739,13 +2730,6 @@ parameters/AnimationNodeStateMachine/Standing/RunBlendSpace2D/observer = null
 parameters/AnimationNodeStateMachine/Standing/WalkBlendSpace2D/blend_position = Vector2(0, 0)
 parameters/AnimationNodeStateMachine/Standing/WalkBlendSpace2D/observer = null
 parameters/TakePicture/blend_amount = 1.0
-parameters/FullBlend/blend_amount = 1.0
-parameters/AnimationNodeStateMachine2/Crouched/CrouchBlendSpace2D/blend_position = Vector2(0, 0)
-parameters/AnimationNodeStateMachine2/Crouched/CrouchBlendSpace2D/observer = null
-parameters/AnimationNodeStateMachine2/Standing/RunBlendSpace2D/blend_position = Vector2(0, 0)
-parameters/AnimationNodeStateMachine2/Standing/RunBlendSpace2D/observer = null
-parameters/AnimationNodeStateMachine2/Standing/WalkBlendSpace2D/blend_position = Vector2(0, 0)
-parameters/AnimationNodeStateMachine2/Standing/WalkBlendSpace2D/observer = null
 script = SubResource("GDScript_vkcri")
 
 [node name="HeadOriginalPosition" type="Node3D" parent="." unique_id=1687958053]
