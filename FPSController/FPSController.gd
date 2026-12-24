@@ -148,7 +148,6 @@ var _last_frame_was_on_floor = -INF
 const VIEW_MODEL_LAYER = 9
 const WORLD_MODEL_LAYER = 2
 
-
 func get_move_speed() -> float:
 	if is_crouched:
 		return walk_speed * 0.6
@@ -244,6 +243,9 @@ func _track_get_up() -> void:
 	
 
 func _enter_sequence(start_state: StringName) -> void:
+	if _turn_tween:
+		_turn_tween.kill()
+	
 	is_crouched = false
 	_crouch_blend_position = Vector2.ZERO
 
@@ -365,13 +367,10 @@ func update_view_and_world_model_masks() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-
 		if event.button_index == MOUSE_BUTTON_RIGHT:
-			if event.is_pressed() and not controls_locked:
+			if event.is_pressed() and not controls_locked and not _is_turning():
 				if not _camera_style_toggled:
-					_camera_style_before_right_mouse = camera_style
-					_camera_style_toggled = true
-					camera_style = CameraStyle.FIRST_PERSON
+					_raise_phone()
 				else:
 					_camera_style_toggled = false
 					camera_style = _camera_style_before_right_mouse
@@ -380,7 +379,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
 	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
-		if event is InputEventMouseMotion:
+		if event is InputEventMouseMotion and not _is_turning():
 			if camera_style == CameraStyle.THIRD_PERSON_FREE_LOOK:
 				%ThirdPersonOrbitCamYaw.rotate_y(
 					-event.relative.x * look_sensitivity
@@ -440,6 +439,40 @@ func _update_camera() -> void:
 
 	get_active_camera().current = true
 
+
+# TURNING FROM AIM CAMERA
+@export var turn_to_phone_time := 0.25
+
+var _turn_tween: Tween
+var _turned_amount := 0.0
+
+func _is_turning() -> bool:
+	return _turn_tween != null and _turn_tween.is_running()
+
+func _raise_phone() -> void:
+	_camera_style_before_right_mouse = camera_style
+
+	if camera_style != CameraStyle.THIRD_PERSON_FREE_LOOK:
+		_finish_raise_phone()
+		return
+
+	var angle := wrapf(%ThirdPersonOrbitCamYaw.rotation.y, -PI, PI)
+	_turned_amount = 0.0
+
+	_turn_tween = create_tween()
+	_turn_tween.tween_method(_apply_turn, 0.0, angle, turn_to_phone_time)\
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_turn_tween.tween_callback(_finish_raise_phone)
+
+func _apply_turn(amount: float) -> void:
+	var step := amount - _turned_amount
+	_turned_amount = amount
+	rotate_y(step)
+	%ThirdPersonOrbitCamYaw.rotation.y -= step
+
+func _finish_raise_phone() -> void:
+	_camera_style_toggled = true
+	camera_style = CameraStyle.FIRST_PERSON
 
 # --------------------------------------------------
 # RECOIL
@@ -630,7 +663,8 @@ func update_animations(delta: float) -> void:
 # --------------------------------------------------
 
 func _process(delta: float) -> void:
-	_handle_controller_look_input(delta)
+	if not _is_turning():
+		_handle_controller_look_input(delta)
 
 	var interactable = get_interactable_component_at_shapecast()
 
@@ -640,7 +674,7 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("interact"):
 			interactable.interact_with(self)
 
-	if camera_style == CameraStyle.THIRD_PERSON_FREE_LOOK and wish_dir.length() > 0.001:
+	if camera_style == CameraStyle.THIRD_PERSON_FREE_LOOK and wish_dir.length() > 0.001 and not _is_turning():
 		var target_yaw := atan2(-wish_dir.x, -wish_dir.z)
 
 		var weight := 1.0 - exp(-turn_speed * delta)

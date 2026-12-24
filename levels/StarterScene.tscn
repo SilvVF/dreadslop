@@ -1185,6 +1185,7 @@ bones/0/enabled = true
 bones/0/position = Vector3(0, 0, 0)
 bones/0/rotation = Quaternion(0, 0, 0, 1)
 bones/0/scale = Vector3(1, 1, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
 
 [node name="Cylinder_001" type="MeshInstance3D" parent="StaticBody3D/button/Armature/Skeleton3D" unique_id=1945879472]
 mesh = SubResource("ArrayMesh_1aawx")

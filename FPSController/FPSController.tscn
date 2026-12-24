@@ -32,11 +32,12 @@
 [ext_resource type="Animation" uid="uid://buitt3lkdsnq" path="res://FPSController/anims/hold_phone.res" id="19_m4vgd"]
 [ext_resource type="Animation" uid="uid://cfftybykdk24w" path="res://FPSController/anims/taking_picture.res" id="22_0eip5"]
 [ext_resource type="Texture2D" uid="uid://cisdqnpbkn5sk" path="res://textures/Texture2D/Smartphone (2).png" id="23_87qsr"]
-[ext_resource type="Script" uid="uid://citf0yjm1g7ba" path="res://FPSController/phone_rig.gd" id="23_dtaah"]
 [ext_resource type="Texture2D" uid="uid://0i8o2nqwixi2" path="res://textures/Texture2D/[DIFFUSE]_LINDA-HAND_A.png" id="23_xot5q"]
 [ext_resource type="Texture2D" uid="uid://hk23rf1yrut8" path="res://textures/Texture2D/TOOL_phoneScreen (2).png" id="25_2jisk"]
 [ext_resource type="Animation" uid="uid://b6cdd2yfcdoyo" path="res://FPSController/anims/stand_2.res" id="25_4cucx"]
-[ext_resource type="Texture2D" uid="uid://y2e2n3hnqqsh" path="res://textures/Texture2D/00_linda_3rd_phone_screen_a.png" id="27_dtaah"]
+[ext_resource type="Texture2D" uid="uid://0883ingb6q0v" path="res://textures/Texture2D/Phone_Image_2.png" id="31_oi3il"]
+[ext_resource type="Script" uid="uid://dg3ukqp680m4w" path="res://FPSController/sub_viewport.gd" id="32_j7ry4"]
+[ext_resource type="Texture2D" uid="uid://b6vb0od2fgv6t" path="res://textures/Texture2D/TOOL_phoneScreen.png" id="32_tr4cf"]
 [ext_resource type="Script" uid="uid://cqwquqddgqpqo" path="res://FPSController/camera_manager.gd" id="40_hkjln"]
 [ext_resource type="Script" uid="uid://b83s6u3vjledd" path="res://scripts/proximity_detector.gd" id="41_5rcko"]
 [ext_resource type="AudioStream" uid="uid://cdnx2m5nv3hg8" path="res://audio/AudioClip/smartphone_shot.ogg" id="41_xmgnu"]
@@ -1864,6 +1865,8 @@ script/source = "extends AnimationTree
 [sub_resource type="SphereShape3D" id="SphereShape3D_7ebel"]
 radius = 0.25
 
+[sub_resource type="GDScript" id="GDScript_oi3il"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87qsr"]
 albedo_texture = ExtResource("23_xot5q")
 
@@ -2047,19 +2050,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_5j30l")
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_yh4ym"]
-_surfaces = [{
-"aabb": AABB(-0.22622791, 0.119845845, 0.02303888, 0.44022417, 0.71442366, 1e-05),
-"format": 34896613377,
-"index_count": 6,
-"index_data": PackedByteArray("AAABAAIAAwACAAEA"),
-"name": "DefaultMaterial.005",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 4,
-"vertex_data": PackedByteArray("AAAAAAAAAAAAAP//AAAAAP//AAAAAAAA/////wAAAAA=")
-}]
-blend_shape_mode = 0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xfano"]
+albedo_texture = ExtResource("31_oi3il")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4nyoo"]
 resource_name = "FPS_LINDA_Mesh_2_003"
@@ -2077,7 +2069,6 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAAAAAIAAAP//AAAAgP//AAAAAACA/////wAAAID/f////3////9/////f///")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_yh4ym")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_gej0x"]
 radius = 0.1
@@ -2697,26 +2688,6 @@ skin = SubResource("Skin_vrnsf")
 bone_name = "mixamorig_RightHand"
 bone_idx = 34
 
-[node name="Node3D2" type="Node3D" parent="WorldModel/LindaContainer/Linda/Skeleton3D/BoneAttachment3D" unique_id=1121268981 node_paths=PackedStringArray("player", "source_camera", "feed_viewport", "feed_camera", "screen_mesh")]
-transform = Transform3D(0.010984456, -0.0025153647, 0.004471591, -0.005761294, -0.0015944187, 0.010754653, -0.0028882464, -0.0063858805, -0.0044465447, 0.00034526177, 0.0011406094, 0.00019534584)
-script = ExtResource("23_dtaah")
-player = NodePath("../../../../../..")
-source_camera = NodePath("../../../../../../HeadOriginalPosition/ThirdPersonOrbitCamYaw/ThirdPersonOrbitCamPitch/SpringArm3D/ThirdPersonCamera3D")
-feed_viewport = NodePath("FeedViewport")
-feed_camera = NodePath("FeedViewport/FeedCamera")
-screen_mesh = NodePath("../00_linda_hp_mesh")
-screen_surface = 2
-screen_quarter_turns = 0
-viewport_size = Vector2i(632, 1024)
-screen_overlay = ExtResource("27_dtaah")
-debug_always_raised = true
-show_when_not_raised = true
-
-[node name="FeedViewport" type="SubViewport" parent="WorldModel/LindaContainer/Linda/Skeleton3D/BoneAttachment3D/Node3D2" unique_id=634829130]
-
-[node name="FeedCamera" type="Camera3D" parent="WorldModel/LindaContainer/Linda/Skeleton3D/BoneAttachment3D/Node3D2/FeedViewport" unique_id=1851567042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44734567, 1.8773458, -0.25157052)
-
 [node name="00_linda_hp_mesh" type="MeshInstance3D" parent="WorldModel/LindaContainer/Linda/Skeleton3D/BoneAttachment3D" unique_id=880981538]
 transform = Transform3D(-0.0018273159, 0.005913185, 0.0065395962, -0.012444414, -0.0014383796, 0.0007393802, 0.0019975496, -0.0035516191, 0.010588505, 0.0013502496, 0.0009172633, 0.0005885684)
 mesh = SubResource("ArrayMesh_phooq")
@@ -2803,15 +2774,9 @@ target_position = Vector3(0, 0, -999)
 [node name="ViewModel" type="Node3D" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D" unique_id=275523880]
 unique_name_in_owner = true
 
-[node name="PhoneRig" type="Node3D" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel" unique_id=1657476230 node_paths=PackedStringArray("player", "source_camera", "feed_viewport", "feed_camera", "screen_mesh")]
-transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, -0.47753787, -1.1346881)
-script = ExtResource("23_dtaah")
-player = NodePath("../../../../../..")
-source_camera = NodePath("../..")
-feed_viewport = NodePath("FeedViewport")
-feed_camera = NodePath("FeedViewport/FeedCamera")
-screen_mesh = NodePath("FPS_LINDA/SmartPhone-FPS/SubMesh_2")
-screen_overlay = ExtResource("27_dtaah")
+[node name="PhoneRig" type="Node3D" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel" unique_id=1657476230]
+transform = Transform3D(-1, 1.509958e-07, 0, -1.509958e-07, -1, 0, 0, 0, 1, 0, -0.47753787, -1.1346881)
+script = SubResource("GDScript_oi3il")
 
 [node name="FPS_LINDA" type="Node3D" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel/PhoneRig" unique_id=846509140]
 transform = Transform3D(1.909, 2.88251e-07, 2.88251e-07, 2.88251e-07, -1.909, -1.4589995e-14, 2.88251e-07, 5.8114687e-14, -1.909, 2.0921496e-07, 2.3931396, 1.4669161)
@@ -3036,7 +3001,7 @@ skin = SubResource("Skin_ysmuy")
 [node name="LINDA_HAND" type="Node3D" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel/PhoneRig/FPS_LINDA" unique_id=77456996]
 
 [node name="SmartPhone-FPS" type="Node3D" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel/PhoneRig/FPS_LINDA" unique_id=1983513708]
-transform = Transform3D(-1.1660934e-22, -0.24000001, 0, -0.24000001, -1.1660934e-22, 0, 0, 0, -0.30000007, 0.106963046, 1.5067561, 0.3417883)
+transform = Transform3D(1.0490734e-08, -0.24000001, 4.529875e-08, -0.24000001, -1.0490734e-08, 0, 1.5840567e-15, -3.6238994e-08, -0.30000007, 0.106963046, 1.5067561, 0.3417883)
 
 [node name="SubMesh_0_001" type="MeshInstance3D" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel/PhoneRig/FPS_LINDA/SmartPhone-FPS" unique_id=193117629]
 material_override = SubResource("StandardMaterial3D_dtaah")
@@ -3049,6 +3014,7 @@ mesh = SubResource("ArrayMesh_88xbm")
 skeleton = NodePath("")
 
 [node name="SubMesh_2" type="MeshInstance3D" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel/PhoneRig/FPS_LINDA/SmartPhone-FPS" unique_id=1352112319]
+material_override = SubResource("StandardMaterial3D_xfano")
 mesh = SubResource("ArrayMesh_4nyoo")
 skeleton = NodePath("")
 
@@ -3075,10 +3041,24 @@ transform = Transform3D(0.050000016, 2.2983426e-22, 4.2351647e-22, 2.2983446e-22
 material_override = SubResource("StandardMaterial3D_efa6i")
 mesh = SubResource("SphereMesh_wninu")
 
-[node name="FeedViewport" type="SubViewport" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel/PhoneRig" unique_id=1832515755]
+[node name="SubViewport" type="SubViewport" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel/PhoneRig/FPS_LINDA/SmartPhone-FPS" unique_id=228565639 node_paths=PackedStringArray("player_camera", "screen", "fps_controller")]
+script = ExtResource("32_j7ry4")
+player_camera = NodePath("../../../../..")
+screen = NodePath("../SubMesh_2")
+fps_controller = NodePath("../../../../../../../../..")
 
-[node name="FeedCamera" type="Camera3D" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel/PhoneRig/FeedViewport" unique_id=531818502]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16333258, 1.9175388, -0.518314)
+[node name="PovCamera" type="Camera3D" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel/PhoneRig/FPS_LINDA/SmartPhone-FPS/SubViewport" unique_id=1311338313]
+unique_name_in_owner = true
+
+[node name="TextureRect" type="TextureRect" parent="HeadOriginalPosition/Head/CameraSmooth/Camera3D/ViewModel/PhoneRig/FPS_LINDA/SmartPhone-FPS/SubViewport" unique_id=349129914]
+offset_left = -280.0
+offset_top = 280.0
+offset_right = 1000.0
+offset_bottom = 1000.0
+rotation = -1.5707964
+pivot_offset = Vector2(640, 360)
+texture = ExtResource("32_tr4cf")
+expand_mode = 1
 
 [node name="ThirdPersonOrbitCamYaw" type="Node3D" parent="HeadOriginalPosition" unique_id=1197825912]
 unique_name_in_owner = true
